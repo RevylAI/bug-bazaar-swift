@@ -14,7 +14,7 @@ struct ShopView: View {
             HeaderView()
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 0) {
-                    HeroBanner()
+                    HeroBanner { activeFilter = "Beetles" }
                     FilterChips(activeFilter: $activeFilter)
                     ProductGrid(products: filteredProducts)
                 }

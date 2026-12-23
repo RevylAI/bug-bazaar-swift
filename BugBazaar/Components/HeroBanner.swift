@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct HeroBanner: View {
+    var onShopBeetles: () -> Void = {}
+
     var body: some View {
         VStack(spacing: Spacing.s) {
             Text("Rare Species\nCollection")
@@ -12,6 +14,16 @@ struct HeroBanner: View {
                 .font(.display(14))
                 .kerning(1)
                 .foregroundColor(Theme.inkBlack)
+            Button(action: onShopBeetles) {
+                Text("Shop beetles")
+                    .font(.bodyFont(14, bold: true))
+                    .foregroundColor(Theme.paperWhite)
+                    .padding(.vertical, 10)
+                    .padding(.horizontal, 20)
+                    .background(Capsule().fill(Theme.inkBlack))
+            }
+            .buttonStyle(.plain)
+            .padding(.top, Spacing.xs)
         }
         .frame(maxWidth: .infinity)
         .padding(Spacing.l)
